@@ -7,8 +7,8 @@
 
 services:
   web:
-    # The newest 0.1.x release. Pin an exact version (0.1.0) to choose each update yourself.
-    image: ghcr.io/lukehollenback/web-remote-mcp:0.1
+    # The newest build of main. To go back to an earlier one, use its commit: sha-1a2b3c4
+    image: ghcr.io/lukehollenback/web-remote-mcp:latest
     container_name: web-remote-mcp
     restart: unless-stopped
     env_file: .env
