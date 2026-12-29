@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # Pinned action SHAs in the workflow
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # Image digests in the Dockerfile, sharp-search included
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  # cloudflared version in docker-compose.yml
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly

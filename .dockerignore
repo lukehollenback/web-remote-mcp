@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!entrypoint.sh
+!run_as.py
+!licenses/
