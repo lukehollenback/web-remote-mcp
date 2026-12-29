@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Finds the newest versions of everything this image is built from and, with
-# --apply, writes them into the Dockerfile and docker-compose.yml.
+# --apply, writes them into the Dockerfile.
 #
 #   scripts/upgrade.sh           # report only
 #   scripts/upgrade.sh --apply   # update the files, then review `git diff`
 #
-# Covers: mcp-auth-proxy (tag + commit), sharp-search and the Go toolchain (image tag +
-# digest), and cloudflared (compose tag).
+# Covers: mcp-auth-proxy (tag + commit), and sharp-search and the Go toolchain (image tag +
+# digest).
 # Needs: git, curl, perl. Docker with buildx is needed for image digests; without
 # it, digests are skipped and reported.
 #
@@ -19,7 +19,6 @@ APPLY=false
 [ "${1:-}" = "--apply" ] && APPLY=true
 
 DOCKERFILE=Dockerfile
-COMPOSE=docker-compose.yml
 CHANGES=0
 WARNINGS=0
 
@@ -128,22 +127,6 @@ if new_go="$(curl -fsS 'https://go.dev/VERSION?m=text' 2>/dev/null | head -1 | s
   upgrade_base_image "Go" golang "$new_go$go_suffix"
 else
   warn "Go: could not reach go.dev to find the latest release"
-fi
-
-# 4. cloudflared (compose file)
-cur_cf="$(grep -Eo 'cloudflare/cloudflared:[^ ]+' "$COMPOSE" | head -1)"
-cur_cf="${cur_cf#*:}"
-new_cf="$(latest_tag https://github.com/cloudflare/cloudflared '^[0-9]{4}\.[0-9]+\.[0-9]+$')"
-if [ -z "$new_cf" ]; then
-  warn "cloudflared: could not list tags"
-elif [ "$new_cf" = "$cur_cf" ]; then
-  say "OK    cloudflared $cur_cf is the latest"
-else
-  say "NEW   cloudflared $cur_cf -> $new_cf"
-  CHANGES=$((CHANGES + 1))
-  if $APPLY; then
-    replace "$COMPOSE" 'cloudflare/cloudflared:[^\s]+' "cloudflare/cloudflared:$new_cf"
-  fi
 fi
 
 say

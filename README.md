@@ -99,7 +99,7 @@ To sign out every client, stop the container, empty `data` and start it again.
 
 ## Upkeep
 
-**Updating your server.** Every change merged to `main` is tested, then published as `:latest`, which `docker-compose.yml` uses.
+**Updating your server.** Every change merged to `main` is tested, then published as `:latest`, which `docker-compose.yml` uses. The same command updates cloudflared, which also follows `:latest`.
 
 ```bash
 docker compose pull && docker compose up -d
@@ -109,13 +109,13 @@ To run that weekly on Synology, use Task Scheduler with a script that first chan
 
 **To go back to an earlier build,** replace `latest` in `docker-compose.yml` with `sha-` and the first seven characters of that commit, such as `sha-1a2b3c4`, and run the same command. Every build is listed on the [package page](https://github.com/lukehollenback/web-remote-mcp/pkgs/container/web-remote-mcp). This also pins it, so nothing updates until you change it back.
 
-**Upgrading.** Everything in the image is pinned. The script finds newer versions of sharp-search, mcp-auth-proxy, Go and cloudflared, and `--apply` writes them into the files:
+**Upgrading what's in the image.** Your server doesn't need this. sharp-search, mcp-auth-proxy and Go are pinned, so a new version only arrives through a pull request. The script finds newer ones, and `--apply` writes them into the Dockerfile:
 
 ```bash
 scripts/upgrade.sh --apply
 ```
 
-Dependabot also proposes all of them except mcp-auth-proxy. Search engines change often, so an old sharp-search slowly stops finding things. Upgrade it first when results get thin.
+Each week, Dependabot also opens pull requests for all of them except mcp-auth-proxy. Search engines change often, so an old sharp-search slowly stops finding things. Upgrade it first when results get thin.
 
 **Testing.** This needs Docker, and starts the image with the real `docker-compose.yml`:
 

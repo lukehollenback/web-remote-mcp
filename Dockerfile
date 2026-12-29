@@ -9,7 +9,7 @@
 # build fails instead of silently building different code. Go module downloads are
 # checked against the project's go.sum.
 #
-# To upgrade: run scripts/upgrade.sh (see "Upgrading" in the README).
+# To upgrade: run scripts/upgrade.sh (see "Upkeep" in the README).
 
 ARG PROXY_VERSION=v2.11.5
 ARG PROXY_COMMIT=54220d9811390a37f65104d2372a228cdb7b3fe2
