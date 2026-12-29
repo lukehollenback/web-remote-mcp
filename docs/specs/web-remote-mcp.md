@@ -75,3 +75,4 @@ The container starts as root only to pick a user and check that it can write to 
 - **SearXNG's settings are moved out of `/etc/searxng`.** The base image declares that path as a volume. Compose carries such volumes over when it recreates a container, so an upgraded image would keep running on the old settings. `SEARXNG_SETTINGS_PATH` points at a copy elsewhere in the image, and compose mounts a tmpfs over both declared volumes.
 - **`STOPSIGNAL SIGINT`.** mcp-auth-proxy handles only SIGINT. As PID 1 it would ignore Docker's default SIGTERM and be killed after 10 seconds.
 - **No skill.** Two self-describing tools don't need one.
+- **Merging to `main` is the release.** One person runs this, and CI tests every merge before publishing `:latest`, so version tags only added a manual step. Going back uses the `sha-<commit>` tag of an earlier build.

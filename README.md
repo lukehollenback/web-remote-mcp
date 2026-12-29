@@ -99,13 +99,15 @@ To sign out every client, stop the container, empty `data` and start it again.
 
 ## Upkeep
 
-**Updating your server.** `docker-compose.yml` follows a release line, `:0.1`, that moves to each new 0.1.x release. A release that needs changes to your setup starts a new line.
+**Updating your server.** Every change merged to `main` is tested, then published as `:latest`, which `docker-compose.yml` uses.
 
 ```bash
 docker compose pull && docker compose up -d
 ```
 
 To run that weekly on Synology, use Task Scheduler with a script that first changes to the project folder, and add `-p <project name>` after both `docker compose` if Container Manager created the project.
+
+**To go back to an earlier build,** replace `latest` in `docker-compose.yml` with `sha-` and the first seven characters of that commit, such as `sha-1a2b3c4`, and run the same command. Every build is listed on the [package page](https://github.com/lukehollenback/web-remote-mcp/pkgs/container/web-remote-mcp). This also pins it, so nothing updates until you change it back.
 
 **Upgrading.** Everything in the image is pinned. The script finds newer versions of sharp-search, mcp-auth-proxy, Go and cloudflared, and `--apply` writes them into the files:
 
@@ -123,11 +125,7 @@ docker build -t web-remote-mcp:test . && tests/container_test.sh web-remote-mcp:
 
 [docs/specs/web-remote-mcp.md](docs/specs/web-remote-mcp.md) says what the tests check and why the image is built the way it is.
 
-**Releasing.** Pull requests are built and tested. A push to `main` publishes `:edge`. A version tag publishes the release that servers install:
-
-```bash
-git fetch origin && git tag -a v0.1.0 -m v0.1.0 origin/main && git push origin v0.1.0
-```
+**Releasing.** Merge a pull request. If the tests pass, the image is published, and servers on a schedule install it by themselves. If the change needs a new setting or an edit to `docker-compose.yml`, update your server's files before you merge.
 
 ## Troubleshooting
 
