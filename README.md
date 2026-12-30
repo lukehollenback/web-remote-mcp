@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/icon.svg" alt="web-remote-mcp logo" width="64" height="64">
-  <h1>web-remote-mcp<br><sub>Web Search and Page Fetching for Claude, From Your NAS</sub></h1>
+  <h1>Web Remote MCP<br><sub>NAS-hosted Web Search and Page Fetching for Agents</sub></h1>
   <a href="https://github.com/lukehollenback/web-remote-mcp/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/lukehollenback/web-remote-mcp/publish.yml?label=build%20and%20test" alt="Build and test"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lukehollenback/web-remote-mcp" alt="License"></a>
 </div>
